@@ -15,7 +15,7 @@ A focus timer built with plain JavaScript, HTML and CSS, with no runtime depende
 
 ## Run it
 ```bash
-npm start      # open http://localhost:8000 (needs Python 3)
+npm start      # open http://localhost:8000
 npm test       # needs Node 22
 ```
 
