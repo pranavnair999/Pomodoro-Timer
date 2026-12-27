@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-phase="focus">
+  <main>
+    <h1 id="phase">Focus</h1>
+    <div class="dial" id="dial">
+      <div class="face"><output id="time" role="timer">25:00</output></div>
+    </div>
+    <p id="progress"></p>
+    <div class="controls">
+      <button id="toggle" class="primary">Start</button>
+      <button id="reset">Reset</button>
+      <button id="skip">Skip</button>
+    </div>
+    <details>
+      <summary>Settings</summary>
+      <form id="settings">
+        <label>Focus minutes <input name="focus" type="number" min="1" max="90" required></label>
+        <label>Short break <input name="short" type="number" min="1" max="30" required></label>
+        <label>Long break <input name="long" type="number" min="1" max="60" required></label>
+        <label>Rounds per long break <input name="rounds" type="number" min="1" max="8" required></label>
+        <button>Save settings</button>
+      </form>
+    </details>
+    <p class="hint">Space starts or pauses, R resets, S skips.</p>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
