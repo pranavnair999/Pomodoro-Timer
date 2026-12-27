@@ -1,24 +1,28 @@
-:root { color-scheme: light dark; --bg: #eef1ee; --ink: #1d2b27; --card: #fff; --accent: #c8402f; }
-@media (prefers-color-scheme: dark) { :root { --bg: #14201c; --ink: #e8efe9; --card: #1e2d28; } }
+:root { color-scheme: light dark; --bg: #eef1ee; --ink: #1d2b27; --card: #fff; --line: #d5ded8; --muted: #5b6b65; --accent: #c8402f; }
+@media (prefers-color-scheme: dark) { :root { --bg: #111c18; --ink: #e8efe9; --card: #1a2823; --line: #30433b; --muted: #9fb0a9; } }
 body[data-phase="short"] { --accent: #2f855a; }
 body[data-phase="long"] { --accent: #2b6cb0; }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
-main { width: min(92vw, 24rem); text-align: center; padding: 2rem 0; }
-h1 { margin: 0 0 1rem; color: var(--accent); }
-.dial { --left: 1; position: relative; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
-  background: conic-gradient(var(--accent) calc(var(--left) * 360deg), color-mix(in srgb, var(--ink) 12%, transparent) 0); }
-.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-  background: repeating-conic-gradient(var(--bg) 0 1deg, transparent 1deg 6deg);
-  mask: radial-gradient(closest-side, transparent 86%, #000 87%); }
-.face { width: 76%; aspect-ratio: 1; border-radius: 50%; background: var(--card); display: grid; place-items: center; }
-output { font-size: clamp(3rem, 16vw, 4.5rem); font-weight: 700; font-variant-numeric: tabular-nums; }
-.controls { display: flex; gap: .5rem; justify-content: center; margin-bottom: 1.5rem; }
-button, input { font: inherit; color: inherit; border: 2px solid var(--ink); border-radius: .5rem; background: transparent; padding: .5rem 1rem; }
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { width: min(100%, 52rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden; }
+.panel { padding: 2rem; min-width: 0; }
+.panel + .panel { border-left: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 50%, var(--card)); }
+h1, h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+h1 { color: var(--accent); }
+button, input { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: .5rem; background: var(--card); padding: .5rem .9rem; }
+#intent { width: 100%; }
+.dial { --left: 1; position: relative; width: min(100%, 17rem); aspect-ratio: 1; margin: 1.5rem auto; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--accent) calc(var(--left) * 360deg), var(--line) 0); }
+.dial::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(var(--card) 0 1deg, transparent 1deg 6deg); mask: radial-gradient(closest-side, transparent 88%, #000 89%); }
+.face { width: 80%; aspect-ratio: 1; border-radius: 50%; background: var(--card); display: grid; place-items: center; }
+output { font-size: 3.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
 button { cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 7rem; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-form { display: grid; gap: .5rem; margin-top: 1rem; text-align: left; }
+#summary, .hint, li span { color: var(--muted); font-size: .875rem; }
+ol { list-style: none; margin: 0 0 1.5rem; padding: 0; max-height: 15rem; overflow-y: auto; }
+li { display: grid; padding: .6rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+form { display: grid; gap: .5rem; margin-top: 1rem; }
 label { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-input { width: 5rem; padding: .25rem .5rem; }
-.hint { font-size: .875rem; opacity: .7; }
+label input { width: 5rem; }
