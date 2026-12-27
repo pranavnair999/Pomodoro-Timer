@@ -7,6 +7,7 @@ A focus timer built with plain JavaScript, HTML and CSS, with no runtime depende
 **[Live demo](https://pranavnair999.github.io/Pomodoro-Timer/)**
 
 ## Features
+- Session intentions, an interruption tally and a daily focus log
 - Drift-free timing, even in background tabs
 - Focus, short break and long break cycle
 - Custom durations and a daily session count, saved locally
