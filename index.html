@@ -8,16 +8,23 @@
 </head>
 <body data-phase="focus">
   <main>
+    <section class="panel">
     <h1 id="phase">Focus</h1>
+    <input id="intent" maxlength="80" placeholder="What will you finish this session?" aria-label="Session intention">
     <div class="dial" id="dial">
       <div class="face"><output id="time" role="timer">25:00</output></div>
     </div>
-    <p id="progress"></p>
     <div class="controls">
       <button id="toggle" class="primary">Start</button>
       <button id="reset">Reset</button>
       <button id="skip">Skip</button>
+      <button id="distract">Interrupted (<span id="distractions">0</span>)</button>
     </div>
+    </section>
+    <section class="panel">
+    <h2>Today</h2>
+    <p id="summary"></p>
+    <ol id="log"></ol>
     <details>
       <summary>Settings</summary>
       <form id="settings">
@@ -28,7 +35,8 @@
         <button>Save settings</button>
       </form>
     </details>
-    <p class="hint">Space starts or pauses, R resets, S skips.</p>
+    <p class="hint">Space starts or pauses, R resets, S skips, D logs an interruption.</p>
+    </section>
   </main>
   <script type="module" src="src/main.js"></script>
 </body>
