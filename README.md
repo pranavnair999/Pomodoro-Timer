@@ -15,8 +15,3 @@ A simple focus timer built with HTML, CSS and JavaScript.
 npm start
 ```
 Then open http://localhost:8000.
-
-## Test
-```bash
-npm test
-```
