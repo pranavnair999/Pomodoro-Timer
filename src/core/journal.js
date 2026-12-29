@@ -1,4 +1,4 @@
-/** Pure helpers for the daily session log. */
+/** Pure helpers */
 export function createEntry(intent, minutes, interruptions, finishedAt) {
   return { intent: intent.trim() || 'Untitled session', minutes, interruptions, finishedAt };
 }
@@ -9,3 +9,4 @@ export function summarize(log) {
   const clean = log.filter((e) => e.interruptions === 0).length;
   return { minutes, interruptions, clean };
 }
+/** Daily session log. */
